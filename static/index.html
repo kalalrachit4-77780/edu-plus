@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edu Pulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">EP</span><span>Edu<br><strong>Pulse</strong></span></div>
+      <p class="eyebrow">Workspace</p>
+      <nav>
+        <button class="nav-link active" data-view="overview"><span>◈</span> Overview</button>
+        <button class="nav-link" data-view="students"><span>♧</span> Students</button>
+        <button class="nav-link" data-view="attendance"><span>✓</span> Attendance</button>
+        <button class="nav-link" data-view="marks"><span>⌁</span> Marks & results</button>
+      </nav>
+      <div class="sidebar-note"><span class="live-dot"></span><div><b>Local workspace</b><small>CSV storage is active</small></div></div>
+    </aside>
+    <main class="content">
+      <header class="topbar"><div><p class="eyebrow">Academic dashboard</p><h1 id="page-title">Good morning, teacher.</h1></div><div class="date-stamp" id="today"></div></header>
+      <section id="overview" class="view active-view">
+        <div class="welcome"><div><p class="eyebrow accent">Term 1 / 2026</p><h2>Keep every learner<br><em>in the loop.</em></h2><p class="subtle">A clear, simple view of your classroom progress.</p></div><div class="welcome-shape">✦</div></div>
+        <div class="stats-grid"><article class="stat-card"><span class="stat-icon blue">♧</span><p>Registered students</p><strong id="student-count">0</strong><small>active this term</small></article><article class="stat-card"><span class="stat-icon orange">✓</span><p>Attendance rate</p><strong id="attendance-rate">0%</strong><small>based on all records</small></article><article class="stat-card"><span class="stat-icon green">⌁</span><p>Marks recorded</p><strong id="marks-count">0</strong><small>scores entered</small></article></div>
+        <div class="quick-grid"><article class="panel action-panel"><div><p class="eyebrow">Quick action</p><h3>Update your class</h3><p class="subtle">Add a student, log today's attendance, or record a new score.</p></div><div class="action-buttons"><button class="primary" data-open="student-form">+ Add student</button><button class="secondary" data-open="attendance-form">✓ Mark attendance</button><button class="secondary" data-open="marks-form">⌁ Add marks</button></div></article><article class="panel tip"><span>✦</span><div><p class="eyebrow">Small habit, big picture</p><h3>Update records after each class</h3><p class="subtle">Fresh data makes performance conversations easier.</p></div></article></div>
+      </section>
+      <section id="students" class="view"><div class="section-head"><div><p class="eyebrow accent">Your class</p><h2>Students</h2></div><button class="primary" data-open="student-form">+ Add student</button></div><div class="panel table-wrap"><table><thead><tr><th>Name</th><th>Course</th><th>Year</th><th>Email</th><th>Joined</th></tr></thead><tbody id="students-table"></tbody></table></div></section>
+      <section id="attendance" class="view"><div class="section-head"><div><p class="eyebrow accent">Daily register</p><h2>Attendance</h2></div><button class="primary" data-open="attendance-form">+ Log attendance</button></div><div class="panel table-wrap"><table><thead><tr><th>Student</th><th>Date</th><th>Status</th></tr></thead><tbody id="attendance-table"></tbody></table></div></section>
+      <section id="marks" class="view"><div class="section-head"><div><p class="eyebrow accent">Progress log</p><h2>Marks & results</h2></div><button class="primary" data-open="marks-form">+ Add marks</button></div><div class="panel table-wrap"><table><thead><tr><th>Student</th><th>Subject</th><th>Exam</th><th>Score</th><th>Percentage</th></tr></thead><tbody id="marks-table"></tbody></table></div></section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal"><div class="modal"><button class="close" id="close-modal">×</button><p class="eyebrow accent" id="modal-kicker">New record</p><h2 id="modal-title">Add student</h2><form id="record-form"></form><p class="form-message" id="form-message"></p></div></div>
+  <script src="/app.js"></script>
+</body>
+</html>
